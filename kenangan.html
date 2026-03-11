@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>our friendship </title>
+</head>
+
+<style>
+
+  :root {
+    --primary: #A86B3E;      /* tombol utama / highlight */
+    --primary-hover: #C99B6D; /* hover tombol */
+    --dark: #5C4033;         /* heading, garis timeline */
+    --cream: #E0D5C4;        /* background section */
+    --light: #D8CBBE;        /* overlay / card ringan */
+    --text: #3E2723;         /* teks paragraf */
+    --accent: #8C6E58;       /* ikon, marker timeline, CTA minor */
+    --quote: #6B4C3B;        /* teks quote / footer */
+  }
+
+  body{
+    margin: 0;
+    color: var(--text);
+    background: var(--cream);
+    font-family: Poppins, sans-serif;
+  }
+  
+  html{
+    scroll-behavior: smooth;
+  }
+  
+  .hero {
+    position: relative;
+    height: 100vh; /* penuh layar */
+    background-image: url('fotbar.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4); /* opsional biar lebih gelap */
+    backdrop-filter: blur(5px); /* ini bikin blur gambar */
+  }
+  
+  .overlay {
+    position: relative; /* supaya di atas pseudo-element */
+    color: white;
+    text-align: center;
+    z-index: 1;
+    padding: 20px;
+  }
+  
+  .btn{
+    background: var(--primary);
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+  
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+  }
+  
+  .cerita2{
+    height: 100vh;
+  }
+  
+  /*cerita1*/
+  .ceritakita {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    padding: 50px 20px;
+  }
+  
+  .ceritakita img {
+    width: 100%;
+    max-width: 300px;
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  
+  .ceritakita img:hover {
+    transform: scale(1.05);
+  }
+  
+  /*cerita2*/
+  .cerita2 h2{
+    text-align: center;
+  }
+  
+  .divider{
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    gap: 15px;
+  }
+  
+  h2{
+    padding-top: 40px
+  }
+  
+  p{
+    font-family: Montserrat, serfi;
+  }
+    
+  .divider::before,
+  .divider::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--text);;
+    }
+    
+  .divider span{
+    font-family: 'Italianno', serif;
+    padding: 0 10px;
+    font-size: 40px;
+  }
+  
+  .horizontal-scroll{
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-color: transparent transparent;
+  }
+  
+  .horizontal-scroll::-web-scrollbar{
+    display: none;
+  }
+  
+  .container{
+    display: flex;
+    gap: 1rem;
+    padding: 20px 0 20px 0;
+  }
+  
+  .item{
+    flex: 0 0 300px; /* lebar tetap */
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+  }
+  
+  .item:hover{
+    transform: scale(1.05);
+  }
+  
+  .item img{
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+  }
+  
+  #kalimat{
+    text-align: justify;
+    padding: 20px;
+    padding-right: 20px;
+  }
+  
+  .scroll-wrapper{
+    width: 100%;
+    position: relative; /* ini yang penting */
+  }
+    
+  .scroll-wrapper::before,
+  .scroll-wrapper::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 70px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  /* kiri */
+  .scroll-wrapper::before{
+    left: 0;
+    background: linear-gradient(to right, #E0D5C4, transparent);
+  }
+  
+  /* kanan */
+  .scroll-wrapper::after{
+    right: 0;
+    background: linear-gradient(to left, #E0D5C4, transparent);
+  }
+  
+  /*profil*/
+  .avatar img{
+    width: 50px;
+    border: 3px solid white;
+    border-radius: 50%;
+  }
+  
+  .profil{
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .avatar{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  
+    width: 120px;
+    padding: 25px;
+    border-radius: 10px;
+    background: var(--light);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+  }
+  
+  .avatar:hover {
+    transform: scale(1.05);
+  }
+  
+  footer{
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 30px 20px;
+    position: relative;
+    color: white;
+    text-align: center;
+  }
+  
+  .footer-content{
+    position: relative;
+    z-index: 2;
+  }
+  
+  footer::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(3px); /* ini bikin blur gambar */
+  }
+  }
+  
+</style>
+
+<body>
+  <section class="hero">
+    <div class="overlay">
+      <h1>Our Friendship</h1>
+      <p>Friendship is not made from big moments, but from small days spent together. This page keeps a few pieces of those memories.</p>
+      <a href="#timeline" class="btn">START</a>
+    </div>
+  </section>
+  
+  <section class="cerita" id="timeline">
+    <div class="ceritakita">
+      <img src="cerita1.jpg" alt="gambar">
+      <img src="cerita2.jpg" alt="gambar">
+      <img src="cerita3.jpg" alt="gambar">
+      <img src="cerita4.jpg" alt="gambar">
+      <img src="cerita5.jpg" alt="gambar">
+      <img src="cerita6.jpg" alt="gambar">
+      <a href="#timeline2" class="btn">More</a>
+    </div>
+  </section>
+  
+  <section class="cerita2" id="timeline2">
+    <h2 class="divider"><span>Galery Kenangan</span></h2>
+    <div class="scroll-wrapper">
+      <div class="horizontal-scroll">
+        <div class="container">
+          <div class="item">
+            <img src="story1.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story2.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story3.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story4.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story5.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story6.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story7.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story8.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story9.jpeg" alt="">
+          </div>
+          <div class="item">
+            <img src="story10.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story11.jpg" alt="">
+          </div>
+          <div class="item">
+            <img src="story12.jpg" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="kalimat">
+      <p>Beberapa foto di halaman ini diambil tanpa rencana. Tidak ada momen besar, tidak ada sesuatu yang dibuat khusus untuk diingat. Hanya waktu yang kebetulan kita jalani bersama. Dulu mungkin terlihat biasa saja, bahkan mungkin tidak terlalu dipikirkan. Tapi setelah waktu berjalan, baru terasa bahwa justru hal-hal sederhana seperti itu yang paling bertahan dalam ingatan. Galeri ini hanya menyimpan sedikit potongan dari masa itu. Tidak lebih dari pengingat bahwa pernah ada waktu di mana kita berada di tempat yang sama, dengan cerita yang sama, sebelum semuanya berjalan ke arah masing-masing.</p>
+    </div>
+    <a href="#profil" class="btn">More</a>
+  </section>
+  
+  <section class="cerita2" id="profil">
+    <h2 class="divider"><span>Member</span></h2>
+    <div class="profil">
+      <div class="avatar">
+        <img src="profil1.jpeg" alt="">
+        <h4>TAMAAAAA</h4>
+      </div>
+      
+      <div class="avatar">
+        <img src="profil2.jpg" alt="">
+        <h4>LUKASSSS</h4>
+      </div>
+      
+      <div class="avatar">
+        <img src="profil3.jpg" alt="">
+        <h4>WAHYUUUU</h4>
+      </div>
+      
+      <div class="avatar">
+        <img src="profil4.jpg" alt="">
+        <h4>PETRAAA</h4>
+      </div>
+      
+      <div class="avatar">
+        <img src="profil6.jpg" alt="">
+        <h4>JONATHANNN</h4>
+      </div>
+      
+      <div class="avatar">
+        <img src="profil5.jpg" alt="">
+        <h4>ROBINNN</h4>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <div class="footer-content">
+      <p>Masa kecil tidak terasa indah saat dijalani, tapi selalu terasa hangat saat diingat.</p>
+    </div>
+  </footer>
+</body>
+</html>
